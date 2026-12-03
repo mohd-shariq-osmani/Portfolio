@@ -71,10 +71,10 @@ export default function N8nCompanionApp() {
       {/* Header */}
       <div className="p-4 bg-mono-900 border-b border-mono-800 flex items-center justify-between shrink-0">
         <div>
-          <h2 className="text-sm font-bold text-white flex items-center gap-1.5 font-display">
+          <p className="text-sm font-bold text-white flex items-center gap-1.5 font-display">
             <Network size={15} className="text-white" />
             <span>n8n Companion</span>
-          </h2>
+          </p>
           <p className="text-[10px] font-mono text-mono-400 flex items-center gap-1">
             <Server size={9} />
             {server}
@@ -118,9 +118,9 @@ export default function N8nCompanionApp() {
               </button>
 
               <div className="overflow-hidden">
-                <h4 className="text-xs font-bold text-white font-display truncate">
+                <p className="text-xs font-bold text-white font-display truncate">
                   {wf.name}
-                </h4>
+                </p>
                 <div className="flex items-center gap-2 text-[9px] font-mono text-mono-400 mt-0.5">
                   <span>{wf.lastRun}</span>
                   <span>•</span>

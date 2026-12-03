@@ -19,8 +19,8 @@ export default function AboutSection() {
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase font-display mb-3 text-white">
             About &amp; Stack
           </h2>
-          <p className="text-sm sm:text-base text-mono-400 max-w-md font-light">
-            Experience, automation systems, and core tools.
+          <p className="text-sm sm:text-base text-mono-400 max-w-xl font-light">
+            Mohd Shariq Osmani (Shariq Osmani) — enterprise RPA, n8n AI pipelines, Next.js full-stack products, and encrypted Flutter apps.
           </p>
         </Reveal>
 

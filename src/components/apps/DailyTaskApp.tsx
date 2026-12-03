@@ -84,10 +84,10 @@ export default function DailyTaskApp() {
       {/* App Header Bar */}
       <div className="p-4 bg-mono-900 border-b border-mono-800 flex items-center justify-between shrink-0">
         <div>
-          <h2 className="text-sm font-bold tracking-tight text-white flex items-center gap-1.5 font-display">
+          <p className="text-sm font-bold tracking-tight text-white flex items-center gap-1.5 font-display">
             <CheckCircle2 size={15} className="text-white" />
             <span>DailyTask Pro</span>
-          </h2>
+          </p>
           <p className="text-[10px] font-mono text-mono-400">
             {completedCount}/{tasks.length} completed
           </p>

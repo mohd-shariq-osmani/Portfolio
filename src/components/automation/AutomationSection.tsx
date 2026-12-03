@@ -2,6 +2,7 @@
 
 import WorkflowCanvas from "./WorkflowCanvas";
 import { Reveal } from "@/components/motion/Reveal";
+import { DISCORD_MULTI_AGENT_WORKFLOW } from "@/data/workflows";
 import { ArrowUpRight, Github, Network } from "lucide-react";
 
 export default function AutomationSection() {
@@ -28,6 +29,25 @@ export default function AutomationSection() {
         {/* Real n8n Visual Workflow Canvas */}
         <Reveal delay={0.08}>
           <WorkflowCanvas />
+        </Reveal>
+
+        {/* Crawlable Pipeline Architecture Summary */}
+        <Reveal delay={0.1}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            {DISCORD_MULTI_AGENT_WORKFLOW.stickyNotes.map((note) => (
+              <div
+                key={note.id}
+                className="rounded-2xl border border-mono-850 bg-mono-950/90 p-5"
+              >
+                <h4 className="text-xs font-bold uppercase tracking-wider text-white font-display">
+                  {note.title}
+                </h4>
+                <p className="mt-1.5 text-xs text-mono-400 font-light leading-relaxed">
+                  {note.subtitle}
+                </p>
+              </div>
+            ))}
+          </div>
         </Reveal>
 
         {/* GitHub Workflows Repo Footer */}

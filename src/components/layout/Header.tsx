@@ -79,6 +79,7 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-6">
       <nav
+        aria-label="Primary navigation"
         className={`flex items-center justify-between px-4 sm:px-6 py-2.5 rounded-full border transition-[max-width,background-color,border-color,box-shadow] duration-300 md:backdrop-blur-md ${
           scrolled
             ? "bg-mono-950/95 md:bg-mono-950/90 border-mono-800 shadow-2xl shadow-black w-full max-w-4xl"
@@ -86,8 +87,13 @@ export default function Header() {
         }`}
       >
         {/* Brand / Logo */}
-        <button
-          onClick={() => scrollToSection("#hero")}
+        <a
+          href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("#hero");
+          }}
+          aria-label="Mohd Shariq Osmani — Back to top"
           className="flex items-center gap-2.5 text-xs font-mono tracking-widest text-mono-300 hover:text-white transition-colors group cursor-pointer"
         >
           <div className="w-8 h-8 rounded-full bg-mono-900 border border-mono-750 flex items-center justify-center p-1 group-hover:border-mono-400 transition-colors shadow-sm overflow-hidden">
@@ -102,17 +108,21 @@ export default function Header() {
           </div>
           <span className="font-semibold tracking-wider text-white">MSO</span>
           <span className="hidden sm:inline-block text-mono-500">{"// DEV"}</span>
-        </button>
+        </a>
 
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-1 sm:gap-2">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.href.substring(1);
             return (
-              <button
+              <a
                 key={item.label}
-                type="button"
-                onClick={() => scrollToSection(item.href)}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.href);
+                }}
+                aria-current={isActive ? "location" : undefined}
                 className={`relative px-3.5 py-1.5 text-xs font-medium tracking-wider uppercase transition-colors rounded-full cursor-pointer ${
                   isActive ? "text-white" : "text-mono-400 hover:text-white"
                 }`}
@@ -125,26 +135,32 @@ export default function Header() {
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
-              </button>
+              </a>
             );
           })}
         </div>
 
         {/* Action Button */}
         <div className="hidden sm:flex items-center gap-3">
-          <button
-            onClick={() => scrollToSection("#contact")}
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("#contact");
+            }}
             className="px-4 py-1.5 text-xs font-semibold tracking-wide text-black bg-white rounded-full hover:bg-mono-200 transition-all duration-200 hover:scale-105 active:scale-95 shadow cursor-pointer"
           >
             Get in Touch
-          </button>
+          </a>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="md:hidden p-2 text-mono-300 hover:text-white rounded-full bg-mono-900 border border-mono-800 cursor-pointer"
           aria-label="Toggle Navigation Menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -161,22 +177,28 @@ export default function Header() {
             className="absolute top-20 left-4 right-4 bg-mono-950 border border-mono-800 rounded-2xl p-6 md:hidden shadow-2xl flex flex-col gap-4 z-50"
           >
             {NAV_ITEMS.map((item) => (
-              <button
+              <a
                 key={item.label}
-                type="button"
-                onClick={() => scrollToSection(item.href)}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.href);
+                }}
                 className="text-left text-sm font-medium tracking-wider uppercase py-2 text-mono-300 hover:text-white border-b border-mono-900 last:border-0 cursor-pointer select-none"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
-            <button
-              type="button"
-              onClick={() => scrollToSection("#contact")}
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("#contact");
+              }}
               className="w-full mt-2 py-3 text-xs font-semibold tracking-wider text-black bg-white rounded-xl text-center uppercase cursor-pointer select-none"
             >
               Get in Touch
-            </button>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

@@ -25,7 +25,7 @@ export function Reveal({
 }: RevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 1, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration, delay, ease: EASE_OUT_EXPO }}
@@ -77,7 +77,7 @@ export function StaggerItem({ children, className, y = 14 }: StaggerItemProps) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y },
+        hidden: { opacity: 1, y },
         visible: {
           opacity: 1,
           y: 0,

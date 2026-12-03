@@ -271,9 +271,9 @@ export default function VaultApp() {
           <Lock size={34} className="text-[#6C8EFF]" />
         </div>
 
-        <h2 className="text-base font-extrabold tracking-[0.2em] text-[#EDEDEF] mb-2">
+        <p className="text-base font-extrabold tracking-[0.2em] text-[#EDEDEF] mb-2">
           VAULT SECURED
-        </h2>
+        </p>
         <p className="text-[11px] text-[#8A8F98] leading-relaxed mb-8 max-w-[215px]">
           Your documents are protected with AES-256-GCM local encryption
         </p>
@@ -326,9 +326,9 @@ export default function VaultApp() {
             >
               {selectedDoc.badge}
             </span>
-            <h2 className="text-xs font-bold text-[#EDEDEF] truncate">
+            <p className="text-xs font-bold text-[#EDEDEF] truncate">
               {selectedDoc.title}
-            </h2>
+            </p>
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
@@ -373,9 +373,9 @@ export default function VaultApp() {
             </div>
 
             <div>
-              <h3 className="text-sm font-bold text-white">
+              <p className="text-sm font-bold text-white">
                 {selectedDoc.title}
-              </h3>
+              </p>
               <div className="flex items-center justify-between gap-2 mt-1">
                 <span className="font-mono text-xs tracking-wider text-[#EDEDEF]">
                   {displayNum}
@@ -619,9 +619,9 @@ export default function VaultApp() {
                   {getDocIcon(doc.type, theme.accent, 15)}
                 </div>
 
-                <h3 className="text-[13px] font-bold text-[#EDEDEF] mt-1.5">
+                <p className="text-[13px] font-bold text-[#EDEDEF] mt-1.5">
                   {doc.title}
-                </h3>
+                </p>
                 <p className="font-mono text-[11px] text-[#D0D4DC] tracking-wider mt-0.5">
                   {getMaskedNumber(doc)}
                 </p>
