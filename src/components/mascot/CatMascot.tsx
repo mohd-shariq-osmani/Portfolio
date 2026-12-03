@@ -243,7 +243,7 @@ export default function CatMascot({
             isJumping ? "animate-cat-jump" : "animate-cat-idle"
           }`}
         >
-          {renderLayeredCat("White pixel-art cat mascot companion", true)}
+          {renderLayeredCat("White pixel-art cat mascot companion", false)}
         </div>
       </button>
     </div>

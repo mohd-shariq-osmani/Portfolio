@@ -10,9 +10,9 @@ export default function TechGrid() {
             key={cat.category}
             className="p-5 bg-mono-950 md:bg-mono-950/80 border border-mono-850 hover:border-mono-700 rounded-2xl transition-colors duration-300 md:backdrop-blur-md"
           >
-            <h4 className="text-xs font-mono uppercase tracking-wider text-white mb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-white mb-1">
               {cat.category}
-            </h4>
+            </h3>
             <p className="text-xs text-mono-400 font-light mb-3.5">
               {cat.summary}
             </p>

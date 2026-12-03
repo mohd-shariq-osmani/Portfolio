@@ -46,10 +46,10 @@ export default function RelayApp() {
             <Laptop size={14} />
           </div>
           <div>
-            <h2 className="text-xs font-bold text-white font-display flex items-center gap-1.5">
+            <p className="text-xs font-bold text-white font-display flex items-center gap-1.5">
               <span>Workstation</span>
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse" />
-            </h2>
+            </p>
             <p className="text-[10px] font-mono text-mono-400">
               LAN • WebSocket Active
             </p>

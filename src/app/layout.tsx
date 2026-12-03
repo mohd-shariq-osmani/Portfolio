@@ -8,6 +8,7 @@ import ServiceWorkerCleanup from "@/components/utils/ServiceWorkerCleanup";
 import CatMascot from "@/components/mascot/CatMascot";
 import MotionProvider from "@/components/motion/MotionProvider";
 import ScrollProgress from "@/components/motion/ScrollProgress";
+import { SITE_URL, getStructuredData } from "@/lib/seo";
 
 export const viewport: Viewport = {
   themeColor: "#000000",
@@ -29,12 +30,27 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shariqosmani.xyz"),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   title: "Mohd Shariq Osmani | Automation, Full Stack & AI Engineer",
   description:
-    "Personal portfolio of Mohd Shariq Osmani - Automation Engineer, Full Stack Developer, and AI Systems Architect.",
+    "Portfolio of Mohd Shariq Osmani (Shariq Osmani) — Automation Engineer, Full Stack Developer, and AI Engineer building Next.js, n8n, and Flutter systems.",
   keywords: [
     "Mohd Shariq Osmani",
+    "Shariq Osmani",
     "Automation Engineer",
     "Full Stack Developer",
     "AI Systems Architect",
@@ -45,7 +61,7 @@ export const metadata: Metadata = {
     "Workflow Automation",
     "TypeScript",
   ],
-  authors: [{ name: "Mohd Shariq Osmani", url: "https://shariqosmani.xyz" }],
+  authors: [{ name: "Mohd Shariq Osmani", url: SITE_URL }],
   creator: "Mohd Shariq Osmani",
   icons: {
     icon: [
@@ -59,8 +75,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mohd Shariq Osmani | Automation, Full Stack & AI Engineer",
     description:
-      "I build AI-powered software, intelligent automation systems, and cross-platform mobile applications.",
-    url: "https://shariqosmani.xyz",
+      "I build AI-powered software, n8n multi-agent automation systems, and cross-platform Flutter & Next.js applications.",
+    url: SITE_URL,
     siteName: "Mohd Shariq Osmani Portfolio",
     images: [
       {
@@ -77,7 +93,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mohd Shariq Osmani | Automation, Full Stack & AI Engineer",
     description:
-      "I build AI-powered software, intelligent automation systems, and cross-platform mobile applications.",
+      "I build AI-powered software, n8n multi-agent automation systems, and cross-platform Flutter & Next.js applications.",
     images: ["/og-image.png"],
     creator: "@mohd_shariq_osmani",
   },
@@ -88,9 +104,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const structuredData = getStructuredData();
+
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} dark`}>
       <body className="bg-black text-white antialiased selection:bg-white selection:text-black">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <ServiceWorkerCleanup />
         <MotionProvider>
           <ScrollProgress />

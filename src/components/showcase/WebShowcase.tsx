@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { ORBIT_PROJECT, Project, ProjectRoute } from "@/data/projects";
 import DesktopBrowserViewport from "./DesktopBrowserViewport";
+import ProjectCaseStudyGrid from "./ProjectCaseStudyGrid";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowUpRight, Github, Layers, Monitor, Play } from "lucide-react";
 
@@ -158,6 +159,9 @@ export default function WebShowcase({ onLaunchBuildLab }: WebShowcaseProps) {
             }
             className="h-[400px] sm:h-[580px] lg:h-[640px]"
           />
+
+          {/* Crawlable Case Study Summary */}
+          <ProjectCaseStudyGrid caseStudy={project.caseStudy} columns={4} />
         </Reveal>
       </div>
     </div>

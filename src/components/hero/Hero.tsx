@@ -75,21 +75,27 @@ export default function Hero() {
 
         {/* CTA Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4 w-full sm:w-auto animate-hero-cta">
-          <button
-            type="button"
-            onClick={() => scrollToSection("build-lab")}
+          <a
+            href="#build-lab"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("build-lab");
+            }}
             className="w-full sm:w-auto px-8 py-3.5 bg-white text-black font-semibold text-sm rounded-full hover:bg-mono-200 transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center gap-2.5 shadow-xl shadow-white/10 cursor-pointer select-none"
           >
             <Play size={15} className="fill-black" />
             <span>Launch Build Lab</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection("projects")}
+          </a>
+          <a
+            href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("projects");
+            }}
             className="w-full sm:w-auto px-8 py-3.5 bg-mono-950 text-mono-300 border border-mono-800 font-medium text-sm rounded-full hover:text-white hover:border-mono-600 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer select-none"
           >
             <span>Explore Work</span>
-          </button>
+          </a>
         </div>
       </div>
 
